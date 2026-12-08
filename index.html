@@ -2637,8 +2637,10 @@ shareBtn.onclick=async()=>{
 };
 
 /* ---------- counting (no cookies, no personal data): set FG_COUNT to your GoatCounter address, e.g. 'https://yourcode.goatcounter.com/count'; empty = off ---------- */
-const FG_COUNT='';
+const FG_COUNT='https://withlovermine.goatcounter.com/count';
 const track=(name)=>{try{if(!FG_COUNT)return;const i=new Image();i.src=FG_COUNT+'?p='+encodeURIComponent('/'+name)+'&t='+encodeURIComponent(name)+'&e=1&rnd='+Math.random().toString(36).slice(2)}catch(_){}};
+/* one real page view per visit, so the dashboard shows visitors as well as events */
+try{if(FG_COUNT&&/^https?:/.test(location.protocol)){const i=new Image();i.src=FG_COUNT+'?p='+encodeURIComponent(location.pathname||'/')+'&t='+encodeURIComponent(document.title)+'&r='+encodeURIComponent(document.referrer||'')+'&rnd='+Math.random().toString(36).slice(2)}}catch(_){}
 track('visit');
 /* ---------- in-app browsers (LINE, Instagram, Facebook, TikTok...) usually cannot save a downloaded file ---------- */
 const IN_APP=/\bLine\/|Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|BytedanceWebview|Snapchat|MicroMessenger|Pinterest|Twitter/i.test(navigator.userAgent||'');
